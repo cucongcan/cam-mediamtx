@@ -1,0 +1,50 @@
+logLevel: info
+
+################
+# AUTH
+################
+authMethod: internal
+
+authInternalUsers:
+  - user: admin
+    pass: your-strong-password
+    permissions:
+      - action: read
+      - action: publish
+
+################
+# RTSP
+################
+rtsp: yes
+rtspAddress: :8554
+
+################
+# HLS (optional)
+################
+hls: yes
+hlsAddress: :8888
+
+################
+# WebRTC
+################
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: "*"
+
+################
+# CAMERA PATH
+################
+paths:
+  cam69:
+    source: rtsp://admin:YOUR-STRONG-PASSWD@192.168.0.169:554/h264_stream_2
+    record: yes
+    recordFormat: fmp4
+    recordSegmentDuration: 1m
+    recordPath: /recordings/%path/%Y-%m-%d/%H-%M-%S.mp4
+
+  camyi:
+    source: rtsp://192.168.0.69:554/ch0_1.h264
+    record: yes
+    recordFormat: fmp4
+    recordSegmentDuration: 1m
+    recordPath: /recordings/%path/%Y-%m-%d/%H-%M-%S.mp4

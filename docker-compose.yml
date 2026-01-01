@@ -1,0 +1,21 @@
+version: "3.9"
+
+networks:
+  cam_net:
+    driver: bridge
+
+services:
+  mediamtx:
+    # image: bluenviron/mediamtx:latest
+    build: .
+    container_name: mediamtx
+    restart: unless-stopped
+    networks:
+      - cam_net
+    ports:
+      - "8554:8554"     # RTSP
+      - "8888:8888"     # HLS (optional)
+      - "8889:8889"     # WebRTC HTTP
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml
+      - /Volumes/SSD-1TB/recordings:/recordings
